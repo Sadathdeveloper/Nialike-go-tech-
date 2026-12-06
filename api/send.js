@@ -57,3 +57,17 @@ const j = await wa({
     components: comps
   }
 });
+    res.json({
+      ok: true,
+      id: j.messages && j.messages[0] && j.messages[0].id
+    });
+
+  } catch (e) {
+    console.error('SEND API ERROR:', e);
+
+    res.status(500).json({
+      error: e.message || 'Hitilafu ya server',
+      code: e.code || null
+    });
+  }
+};
