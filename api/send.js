@@ -46,9 +46,14 @@ module.exports = async (req, res) => {
       comps = [{ type: 'body', parameters: [txt(guest.name), txt(dr.body), txt(dr.close)] }];
     } else throw new Error('Aina ya ujumbe haijulikani');
 
-    const j = await wa({ to, type: 'template', template: { name, language: { code: 'sw' }, components: comps } });
-    res.json({ ok: true, id: j.messages && j.messages[0] && j.messages[0].id });
-  } catch (e) {
-    res.status(400).json({ error: e.message });
+    const lang = type === 'mwaliko' ? 'en' : 'sw';
+
+const j = await wa({
+  to,
+  type: 'template',
+  template: {
+    name,
+    language: { code: lang },
+    components: comps
   }
-};
+});
