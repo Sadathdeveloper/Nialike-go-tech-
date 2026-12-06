@@ -27,7 +27,18 @@ module.exports = async (req, res) => {
       name = T.mwaliko;
       comps = [
         { type: 'header', parameters: [{ type: 'image', image: { link: site + '/' + String(event.card).replace(/^\//, '') } }] },
-        { type: 'body', parameters: [txt(title), txt(dr.body), txt(dr.map || '-'), txt([dr.pay && 'Michango: ' + dr.pay, dr.close].filter(Boolean).join(' '))] },
+       {
+  type: 'body',
+  parameters: [
+    txt(guest.name),
+    txt(dr.body),
+    txt([
+      dr.map,
+      dr.pay && 'Michango: ' + dr.pay,
+      dr.close
+    ].filter(Boolean).join(' · ') || '-')
+  ]
+},
         { type: 'button', sub_type: 'quick_reply', index: '0', parameters: [{ type: 'payload', payload: 'yes|' + event.id + '|' + guest.id }] },
         { type: 'button', sub_type: 'quick_reply', index: '1', parameters: [{ type: 'payload', payload: 'no|' + event.id + '|' + guest.id }] }
       ];
