@@ -3,12 +3,15 @@ const { setRsvp, wa } = require('./_lib');
 
 module.exports = async (req, res) => {
   const secret = process.env.WEBHOOK_SECRET || '';
-  if (!secret || (req.query.k || '') !== secret) return res.status(403).end('forbidden');
+  if (!secret) return res.status(403).end('WEBHOOK_SECRET haijawekwa kwenye Vercel');
+  if ((req.query.k || '') !== secret) return res.status(403).end('forbidden');
 
   if (req.method === 'GET') {
-    if (req.query['hub.mode'] === 'subscribe' && req.query['hub.verify_token'] === process.env.WA_VERIFY_TOKEN)
+    const vt = process.env.WA_VERIFY_TOKEN || '';
+    if (!vt) return res.status(403).end('WA_VERIFY_TOKEN haijawekwa kwenye Vercel');
+    if (req.query['hub.mode'] === 'subscribe' && req.query['hub.verify_token'] === vt)
       return res.status(200).send(req.query['hub.challenge']);
-    return res.status(403).end('forbidden');
+    return res.status(403).end('verify token si sahihi');
   }
 
   try {
@@ -26,31 +29,3 @@ module.exports = async (req, res) => {
   } catch (e) { console.error(e); }
   res.status(200).end('ok');
 };
-// Webhook ya kupokea Delivery / Read kutoka Meta
-export default function handler(req, res) {
-  // 1. Meta anajaribu ku-verify
-  if (req.method === 'GET') {
-    const mode = req.query['hub.mode'];
-    const token = req.query['hub.verify_token'];
-    const challenge = req.query['hub.challenge'];
-    
-    if (mode === 'subscribe' && token === process.env.WHATSAPP_VERIFY_TOKEN) {
-      return res.status(200).send(challenge);
-    }
-    return res.status(403).send('Forbidden');
-  }
-
-  // 2. Meta anatuma status: sent, delivered, read
-  if (req.method === 'POST') {
-    const entry = req.body.entry?.[0];
-    const change = entry?.changes?.[0];
-    const status = change?.value?.statuses?.[0];
-
-    if (status) {
-      console.log('STATUS:', status.id, status.status); // sent / delivered / read
-      // Hapa ndipo unahifadhi kwenye Database yako:
-      // updateGuest(status.id, status.status)
-    }
-    return res.status(200).send('OK');
-  }
-}
