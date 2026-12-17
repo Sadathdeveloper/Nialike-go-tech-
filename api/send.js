@@ -59,7 +59,7 @@ const img = 'https://res.cloudinary.com/demo/image/fetch/w_800,h_1200,c_fill,f_j
       comps = [{ type: 'body', parameters: [txt(guest.name), txt(dr.body), txt(dr.close)] }];
     } else throw new Error('Aina ya ujumbe haijulikani');
 
-    const lang = type === 'mwaliko' ? 'en' : 'sw';
+    const lang = 'en';
 
 const j = await wa({
   to,
