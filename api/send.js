@@ -47,14 +47,16 @@ module.exports = async (req, res) => {
   img = 'https://api.qrserver.com/v1/create-qr-code/?size=300x300&margin=5&data=' + encodeURIComponent(guest.code || guest.id);
 
     comps = [
-{type:'body', parameters:[
-  {type:'text', text: guest.name || 'Mgeni'},
-  {type:'text', text: event.title || 'Harusi'},
-  {type:'text', text: event.venue || event.location || 'Kibo Complex Tegeta'},
-  {type:'text', text: event.time || event.date || 'Saa 12:00 Jioni'},
-  {type:'text', text: event.map || event.locationUrl || 'https://maps.app.goo.gl/placeholder'},
-  {type:'text', text: event.phone || '0692081628'}
-]}
+  {type:'header', parameters:[{type:'image', image:{link: img}}]},
+  {type:'body', parameters:[
+    {type:'text', text: guest.name || 'Mgeni'},
+    {type:'text', text: event.title || 'Harusi'},
+    {type:'text', text: event.venue || event.location || 'Kibo Complex Tegeta'},
+    {type:'text', text: event.time || event.date || 'Saa 12:00 Jioni'},
+    {type:'text', text: event.map || event.locationUrl || 'https://maps.app.goo.gl/placeholder'},
+    {type:'text', text: event.phone || '0692081628'}
+  ]}
+];
     } else if (type === 'kumbusho') {
       name = T.kumbusho;
       comps = [{ type: 'body', parameters: [txt(guest.name), txt(dr.body), txt(dr.map || '-'), txt(dr.close)] }];
