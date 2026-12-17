@@ -45,7 +45,6 @@ module.exports = async (req, res) => {
     } else if (type === 'qr') {
       name = T.qr;
   img = 'https://api.qrserver.com/v1/create-qr-code/?size=300x300&margin=5&data=' + encodeURIComponent(guest.code || guest.id);
-const cardRaw = site + '/' + String(event.card || '').replace(/^\//, '');
 
       comps = [
         { type: 'header', parameters: [{ type: 'image', image: { link: img } }] },
