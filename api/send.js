@@ -20,7 +20,7 @@ module.exports = async (req, res) => {
     };
     const jina = String(guest.name || '').toUpperCase();
     const title = String(dr.title || '').replace(/\{JINA\}/g, jina);
-    let name, comps;
+    let name, comps, img;
 
     if (type === 'mwaliko') {
       if (!event.card) throw new Error('Tukio halina kadi (picha)');
