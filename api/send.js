@@ -47,9 +47,13 @@ module.exports = async (req, res) => {
   img = 'https://api.qrserver.com/v1/create-qr-code/?size=300x300&margin=5&data=' + encodeURIComponent(guest.code || guest.id);
 
       comps = [
-        { type: 'header', parameters: [{ type: 'image', image: { link: img } }] },
-        { type: 'body', parameters: [txt(guest.name), txt([event.name, event.date, event.venue].filter(Boolean).join(', ')), txt([guest.table, guest.cat].filter(Boolean).join(' · '))] }
-      ];
+  {type:'text', text: guest.name || ''},
+  {type:'text', text: event.title || ''},
+  {type:'text', text: event.venue || event.location || ''},
+  {type:'text', text: event.time || event.date || ''},
+  {type:'text', text: event.map || event.locationUrl || ''},
+  {type:'text', text: event.phone || ''}
+];
     } else if (type === 'kumbusho') {
       name = T.kumbusho;
       comps = [{ type: 'body', parameters: [txt(guest.name), txt(dr.body), txt(dr.map || '-'), txt(dr.close)] }];
