@@ -44,7 +44,18 @@ module.exports = async (req, res) => {
       ];
     } else if (type === 'qr') {
       name = T.qr;
-  img = 'https://api.qrserver.com/v1/create-qr-code/?size=300x300&margin=5&data=' + encodeURIComponent(guest.code || guest.id);
+  // 1. QR ya mgeni
+const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=400x400&data=${encodeURIComponent(guest.code || guest.id)}`;
+
+// 2. Kadi ya tukio (kutoka Portal)
+const cardUrl = event.card?.startsWith('http') ? event.card : `https://${process.env.VERCEL_URL}/${event.card || 'assets/cards/card1.jpg'}`;
+
+// 3. Unganisha Kadi + QR katikati chini kwa Cloudinary (bila sharp)
+// Cloudinary inaunganisha picha 2 kuwa 1 kiotomatiki
+const qrB64 = Buffer.from(qrUrl).toString('base64').replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const cardEnc = encodeURIComponent(cardUrl);
+
+img = `https://res.cloudinary.com/${process.env.CLOUDINARY_CLOUD}/image/fetch/w_1080,h_1350,c_fill,l_fetch:${qrB64},w_220,h_220,g_south,y_40/${cardEnc}`;
 
     comps = [
   {type:'header', parameters:[{type:'image', image:{link: img}}]},
