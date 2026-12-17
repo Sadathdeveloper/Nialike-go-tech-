@@ -46,13 +46,16 @@ module.exports = async (req, res) => {
       name = T.qr;
   img = 'https://api.qrserver.com/v1/create-qr-code/?size=300x300&margin=5&data=' + encodeURIComponent(guest.code || guest.id);
 
-      comps = [
-  {type:'text', text: guest.name || ''},
-  {type:'text', text: event.title || ''},
-  {type:'text', text: event.venue || event.location || ''},
-  {type:'text', text: event.time || event.date || ''},
-  {type:'text', text: event.map || event.locationUrl || ''},
-  {type:'text', text: event.phone || ''}
+    comps = [
+  {type:'header', parameters:[{type:'image', image:{link: img}}]},
+  {type:'body', parameters:[
+    {type:'text', text: guest.name || ''},
+    {type:'text', text: event.title || ''},
+    {type:'text', text: event.venue || event.location || ''},
+    {type:'text', text: event.time || event.date || ''},
+    {type:'text', text: event.map || event.locationUrl || ''},
+    {type:'text', text: event.phone || ''}
+  ]}
 ];
     } else if (type === 'kumbusho') {
       name = T.kumbusho;
