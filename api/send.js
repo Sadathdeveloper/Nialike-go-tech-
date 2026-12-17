@@ -44,7 +44,9 @@ module.exports = async (req, res) => {
       ];
     } else if (type === 'qr') {
       name = T.qr;
-      const img = 'https://api.qrserver.com/v1/create-qr-code/?size=600x600&margin=20&format=png&data=' + encodeURIComponent(guest.code || guest.id);
+      const img = const qrRaw = 'https://api.qrserver.com/v1/create-qr-code/?size=300x300&margin=5&data=' + encodeURIComponent(guest.code || guest.id);
+const cardRaw = site + '/' + String(event.card || '').replace(/^\//, '');
+const img = 'https://res.cloudinary.com/demo/image/fetch/w_800,h_1200,c_fill,f_jpg/' + 'l_fetch:' + encodeURIComponent(qrRaw).replace(/%/g, '%25') + ',w_220,h_220,x_520,y_920,r_12,b_white,b_8/' + encodeURIComponent(cardRaw);
       comps = [
         { type: 'header', parameters: [{ type: 'image', image: { link: img } }] },
         { type: 'body', parameters: [txt(guest.name), txt([event.name, event.date, event.venue].filter(Boolean).join(', ')), txt([guest.table, guest.cat].filter(Boolean).join(' · '))] }
