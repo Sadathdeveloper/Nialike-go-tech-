@@ -14,7 +14,7 @@ module.exports = async (req, res) => {
     const site = (process.env.SITE_URL || '').replace(/\/$/, '') || 'https://' + req.headers.host;
     const T = {
       mwaliko: process.env.T_MWALIKO || 'mwaliko_kadi',
-      qr: process.env.T_QR || 'kadi_qr',
+      qr: process.env.T_QR || 'mwaliko_qr',
       kumbusho: process.env.T_KUMBUSHO || 'kumbusho',
       asante: process.env.T_ASANTE || 'asante'
     };
