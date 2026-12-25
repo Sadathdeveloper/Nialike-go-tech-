@@ -56,7 +56,7 @@ module.exports = async (req, res) => {
   const qrB64 = Buffer.from(qrUrl).toString('base64').replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
   const cardEnc = encodeURIComponent(cardUrl);
 
-  img = `https://res.cloudinary.com/${process.env.CLOUDINARY_CLOUD}/image/fetch/w_1080,h_1350,c_fill,l_fetch:${qrB64},w_220,h_220,g_south,y_40/${cardEnc}`;
+ img = cardUrl;
 
   // JARIBU KWANZA: fungua hii img kwenye browser, kama haionyeshi picha, ndio shida
   console.log('QR IMAGE URL:', img);
