@@ -42,32 +42,37 @@ module.exports = async (req, res) => {
         { type: 'button', sub_type: 'quick_reply', index: '0', parameters: [{ type: 'payload', payload: 'yes|' + event.id + '|' + guest.id }] },
         { type: 'button', sub_type: 'quick_reply', index: '1', parameters: [{ type: 'payload', payload: 'no|' + event.id + '|' + guest.id }] }
       ];
-    } else if (type === 'qr') {
-      name = T.qr;
-  // 1. QR ya mgeni
-const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=400x400&data=${encodeURIComponent(guest.code || guest.id)}`;
+  } else if (type === 'qr') {
+  name = T.qr;
 
-// 2. Kadi ya tukio (kutoka Portal)
-const cardUrl = event.card?.startsWith('http') ? event.card : `https://${process.env.VERCEL_URL}/${event.card || 'assets/cards/card1.jpg'}`;
+  // Hakikisha kila mgeni ana code ya kipekee
+  const code = guest.code || ('G-' + guest.id + '-' + Date.now().toString().slice(-4));
+  
+  const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=400x400&data=${encodeURIComponent(code)}`;
+  
+  // Tumia SITE_URL kama mwaliko, sio VERCEL_URL
+  const cardUrl = event.card?.startsWith('http') ? event.card : site + '/' + String(event.card || '').replace(/^\//, '');
 
-// 3. Unganisha Kadi + QR katikati chini kwa Cloudinary (bila sharp)
-// Cloudinary inaunganisha picha 2 kuwa 1 kiotomatiki
-const qrB64 = Buffer.from(qrUrl).toString('base64').replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
-const cardEnc = encodeURIComponent(cardUrl);
+  const qrB64 = Buffer.from(qrUrl).toString('base64').replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+  const cardEnc = encodeURIComponent(cardUrl);
 
-img = `https://res.cloudinary.com/${process.env.CLOUDINARY_CLOUD}/image/fetch/w_1080,h_1350,c_fill,l_fetch:${qrB64},w_220,h_220,g_south,y_40/${cardEnc}`;
+  img = `https://res.cloudinary.com/${process.env.CLOUDINARY_CLOUD}/image/fetch/w_1080,h_1350,c_fill,l_fetch:${qrB64},w_220,h_220,g_south,y_40/${cardEnc}`;
 
-    comps = [
-  {type:'header', parameters:[{type:'image', image:{link: img}}]},
-  {type:'body', parameters:[
-    {type:'text', text: guest.name || 'Mgeni'},
-    {type:'text', text: event.title || 'Harusi'},
-    {type:'text', text: event.venue || event.location || 'Kibo Complex Tegeta'},
-    {type:'text', text: event.time || event.date || 'Saa 12:00 Jioni'},
-    {type:'text', text: event.map || event.locationUrl || 'https://maps.app.goo.gl/placeholder'},
-    {type:'text', text: event.phone || '0692081628'}
-  ]}
-];
+  // JARIBU KWANZA: fungua hii img kwenye browser, kama haionyeshi picha, ndio shida
+  console.log('QR IMAGE URL:', img);
+
+  comps = [
+    {type:'header', parameters:[{type:'image', image:{link: img}}]},
+    {type:'body', parameters:[
+      txt(guest.name),
+      txt(event.title || 'Harusi'),
+      txt(event.venue || 'Kibo Complex Tegeta'),
+      txt(event.time || event.date || 'Saa 12:00 Jioni'),
+      txt(event.map || '-'),
+      txt(event.phone || '0692081628')
+    ]}
+  ];
+}
     } else if (type === 'kumbusho') {
       name = T.kumbusho;
       comps = [{ type: 'body', parameters: [txt(guest.name), txt(dr.body), txt(dr.map || '-'), txt(dr.close)] }];
