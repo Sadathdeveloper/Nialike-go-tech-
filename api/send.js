@@ -59,7 +59,7 @@ const code = out.slice(0,4) + '-' + out.slice(4);
   const qrB64 = Buffer.from(qrUrl).toString('base64').replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
   const cardEnc = encodeURIComponent(cardUrl);
 
-img = `https://res.cloudinary.com/yep1ceiw/image/fetch/w_1080,h_1350,c_fill/l_fetch:${qrB64},w_240,h_240,g_south,y_110/l_text:Arial_44_bold:${code},g_south,y_45,co_rgb:111111/f_jpg/${cardEnc}`;
+img = `https://res.cloudinary.com/yep1ceiw/image/fetch/w_1080,h_1350,c_fill/l_fetch:${qrB64},w_240,h_240,g_south,y_120,bo_12px_solid_white/l_text:Arial_44_bold:${code},g_south,y_45,co_rgb:111111,b_rgb:FFFFFF/f_jpg/${cardEnc}`;
 
   comps = [
     {type:'header', parameters:[{type:'image', image:{link: img}}]},
