@@ -45,9 +45,12 @@ module.exports = async (req, res) => {
   } else if (type === 'qr') {
   name = T.qr;
 
-  // Hakikisha kila mgeni ana code ya kipekee
-  const code = guest.code || ('G-' + guest.id + '-' + Date.now().toString().slice(-4));
-  
+  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+let h = 0; const s = String(event.id) + '-' + String(guest.id) + '-' + String(guest.phone || guest.name);
+for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
+let out = '';
+for (let i = 0; i < 8; i++) { out += chars[h % chars.length]; h = Math.floor(h / chars.length) + 7; }
+const code = out.slice(0,4) + '-' + out.slice(4);
   const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=400x400&data=${encodeURIComponent(code)}`;
   
   // Tumia SITE_URL kama mwaliko, sio VERCEL_URL
