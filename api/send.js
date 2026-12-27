@@ -69,7 +69,7 @@ const code = out.slice(0,4) + '-' + out.slice(4);
       txt(guest.name),
       txt(event.title || 'Harusi'),
       txt(event.venue || 'Kibo Complex Tegeta'),
-      txt(event.time || event.date || 'Saa 12:00 Jioni'),
+    txt((event.time || '12:00 jioni') + ' | Card No: ' + code),
       txt(event.map || '-'),
       txt(event.phone || '0692081628')
     ]}
