@@ -72,7 +72,6 @@ module.exports = async (req, res) => {
       txt(event.phone || '0692081628')
     ]}
   ];
-}
     } else if (type === 'kumbusho') {
       name = T.kumbusho;
       comps = [{ type: 'body', parameters: [txt(guest.name), txt(dr.body), txt(dr.map || '-'), txt(dr.close)] }];
