@@ -12,8 +12,10 @@ module.exports = async (req, res) => {
 
   if (req.method === 'POST') {
     try {
+      console.log('WEBHOOK BODY:', JSON.stringify(req.body));
       const msg = req.body?.entry?.[0]?.changes?.[0]?.value?.messages?.[0];
       const payload = msg?.button?.payload || msg?.interactive?.button_reply?.id || '';
+      console.log('PAYLOAD:', payload);
       const [a, ev, gid] = String(payload).split('|');
       if ((a === 'yes' || a === 'no') && ev && gid) await setRsvp(gid, ev, a);
     } catch (e) { console.log('WEBHOOK ERROR', e.message); }
