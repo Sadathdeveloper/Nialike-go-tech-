@@ -64,9 +64,11 @@ const who = async req => {
 
 const setRsvp = async (gid, ev, a) => {
   const g = await get('guests', gid);
-  if (!g || g.eid !== ev) return false;
+  console.log('GUEST:', JSON.stringify(g));
+  if (!g) return false;
   g.rsvp = a; g.rsvpAt = Date.now();
   await put('guests', g);
+  console.log('RSVP SAVED:', gid, a);
   return true;
 };
 
