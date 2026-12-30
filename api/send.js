@@ -51,7 +51,7 @@ for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
 let out = '';
 for (let i = 0; i < 8; i++) { out += chars[h % chars.length]; h = Math.floor(h / chars.length) + 7; }
 const code = out.slice(0,4) + '-' + out.slice(4);
-  const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=400x400&data=${encodeURIComponent(guest.id))`;
+  const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=400x400&data=${encodeURIComponent(guest.id)}`;
   
   // Tumia SITE_URL kama mwaliko, sio VERCEL_URL
   const cardUrl = event.card?.startsWith('http') ? event.card : site + '/' + String(event.card || '').replace(/^\//, '');
