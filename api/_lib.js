@@ -61,15 +61,21 @@ const who = async req => {
   if (!u) await rateHit(k, 600);
   return u;
 };
-
 const setRsvp = async (gid, ev, a) => {
-  const g = await get('guests', gid);
-  console.log('GUEST:', JSON.stringify(g));
-  if (!g) { console.log('IDS:', (await all('guests')).map(x => x.id).join(',')); return false; }
+  const base = process.env.SUPABASE_URL.replace(/\/$/, '') + '/rest/v1/portal_data';
+  const key = process.env.SUPABASE_SERVICE_KEY;
+  const h = { apikey: key, Authorization: 'Bearer ' + key, 'Content-Type': 'application/json' };
+  const r = await fetch(base + '?id=eq.1&select=data', { headers: h });
+  const j = await r.json();
+  const data = j && j[0] && j[0].data;
+  if (!data) { console.log('NO PORTAL_DATA'); return false; }
+  const g = (data.guests || []).find(x => x.id === gid);
+  console.log('GUEST:', JSON.stringify(g || null));
+  if (!g) return false;
   g.rsvp = a; g.rsvpAt = Date.now();
-  await put('guests', g);
-  console.log('RSVP SAVED:', gid, a);
-  return true;
+  const s = await fetch(base, { method: 'POST', headers: { ...h, Prefer: 'resolution=merge-duplicates,return=minimal' }, body: JSON.stringify({ id: 1, data }) });
+  console.log('RSVP SAVED:', gid, a, s.status);
+  return s.ok;
 };
 
 const wa = async body => {
